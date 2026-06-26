@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become an Instructor - O-Learning Path</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <style>
+    /* Instructor Portal Landing Styles */
+    .instructor-landing {
+      margin-top: 64px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 5%;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn-hero {
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-hero.primary {
+      background: white;
+      color: #667eea;
+    }
+
+    .btn-hero.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn-hero.secondary {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-hero.secondary:hover {
+      background: white;
+      color: #667eea;
+      transform: translateY(-3px);
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      padding: 60px 5%;
+      background: #f8fafc;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #007BFF;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .benefits-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      color: #333;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefit-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #edf2f7;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,123,255,0.15);
+      border-color: #007BFF;
+    }
+
+    .benefit-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 30px;
+      color: white;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .benefit-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      background: #f8fafc;
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .how-it-works h2 {
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      color: #333;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: #007BFF;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 20px;
+    }
+
+    .step h4 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .step p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Application Modal */
+    .application-modal {
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 0;
+    }
+
+    .application-steps {
+      display: flex;
+      border-bottom: 2px solid #edf2f7;
+      padding: 20px 30px 0;
+    }
+
+    .step-tab {
+      flex: 1;
+      text-align: center;
+      padding: 15px;
+      cursor: pointer;
+      position: relative;
+      color: #999;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .step-tab.active {
+      color: #007BFF;
+    }
+
+    .step-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #007BFF;
+    }
+
+    .step-tab.completed {
+      color: #28a745;
+    }
+
+    .step-content {
+      padding: 30px;
+    }
+
+    .step-pane {
+      display: none;
+    }
+
+    .step-pane.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #007BFF;
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+
+    .step-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .btn-next, .btn-prev, .btn-submit {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-next {
+      background: #007BFF;
+      color: white;
+    }
+
+    .btn-next:hover {
+      background: #0056b3;
+    }
+
+    .btn-prev {
+      background: #e2e8f0;
+      color: #333;
+    }
+
+    .btn-prev:hover {
+      background: #cbd5e0;
+    }
+
+    .btn-submit {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background: #218838;
+    }
+
+    /* YouTube Connect Section */
+    .youtube-connect {
+      background: #fef2e8;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .youtube-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .youtube-connected {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .youtube-connected img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .btn-youtube {
+      padding: 10px 20px;
+      background: #FF0000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-youtube:hover {
+      background: #cc0000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .stats-section {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header">
+      <a href="/html/index.html" class="code-name">O-Learning<span>Path</span></a>
+    </div>
+    <div class="links">
+      <a href="/html/index.html"><i class="bi bi-house-door"></i></a>
+      <a href="/html/explore.html"><i class="bi bi-compass"></i></a>
+      <button class="sign">Sign In</button>
+      <button class="join">Join Us</button>
+      <div class="user-account" style="display:none; position: relative; cursor: pointer; align-items:center; gap:10px;">
+        <img id="user-pic" src="" alt="User Profile" style="width:32px; height:32px; border-radius:50%; object-fit: cover;">
+        <div class="user-dropdown hidden" style="position: absolute; top: 45px; right: 0; background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.2); border-radius: 8px; width: 220px; z-index: 10; font-size: 14px;">
+          <div style="padding: 10px; border-bottom: 1px solid #eee;" class="user-drop">
+            <img id="user-drop-pic" src="" alt="User Profile" style="width:32px; height:32px; border-radius:50%; object-fit: cover;">
+            <strong id="dropdown-username"></strong><br>
+          </div>
+          <small id="dropdown-email" style="color: #555;"></small>
+          <div class="userdrop">
+            <a href="/html/settings.html">Settings</a>
+            <a href="/instructor/index.html">Instructor Dashboard</a>
+            <a id="toggle-theme-dropdown">Toggle Theme</a>
+            <a id="logout">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="instructor-landing">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1>Share Your Knowledge With the World</h1>
+      <p>Join thousands of instructors who are making an impact and earning revenue by teaching on O-Learning Path</p>
+      <div class="hero-buttons">
+        <button class="btn-hero primary" onclick="openApplicationModal()">Apply to Teach</button>
+        <button class="btn-hero secondary" onclick="scrollToBenefits()">Learn More</button>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Active Students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2K+</div>
+        <div class="stat-label">Courses Created</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">$1M+</div>
+        <div class="stat-label">Instructor Earnings</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">Countries Reached</div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits">
+      <h2>Why Teach on O-Learning Path?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="bi bi-cash-stack"></i></div>
+          <h3>Earn Revenue</h3>
+          <p>Competitive revenue share and multiple payment options. Turn your expertise into income.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="bi bi-globe"></i></div>
+          <h3>Global Reach</h3>
+          <p>Reach millions of students from over 150 countries ready to learn from you.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="bi bi-tools"></i></div>
+          <h3>Powerful Tools</h3>
+          <p>Easy-to-use course builder, analytics dashboard, and marketing tools.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="bi bi-headset"></i></div>
+          <h3>Dedicated Support</h3>
+          <p>24/7 instructor support and resources to help you succeed.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="bi bi-youtube"></i></div>
+          <h3>YouTube Integration</h3>
+          <p>Connect your YouTube channel and import your content seamlessly.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="bi bi-graph-up"></i></div>
+          <h3>Advanced Analytics</h3>
+          <p>Track student engagement, completion rates, and course performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Apply & Get Approved</h4>
+          <p>Complete our simple application form. Our team reviews within 3-5 days.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Create Your Course</h4>
+          <p>Use our course builder to create engaging content with at least 3 lessons.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Connect YouTube</h4>
+          <p>Link your YouTube channel for seamless video integration.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>Start Teaching</h4>
+          <p>Publish your course and start earning from your expertise.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Application Modal -->
+  <div id="applicationModal" class="modal hidden">
+    <div class="modal-content application-modal">
+      <button class="modal-close" onclick="closeApplicationModal()">×</button>
+      <div class="application-steps">
+        <div class="step-tab active" data-step="1">1. Basic Info</div>
+        <div class="step-tab" data-step="2">2. Professional</div>
+        <div class="step-tab" data-step="3">3. Teaching</div>
+        <div class="step-tab" data-step="4">4. Verification</div>
+      </div>
+
+      <form id="applicationForm">
+        <!-- Step 1: Basic Info -->
+        <div class="step-content" id="step1">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="app-fullname" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="app-email" required placeholder="your@email.com" readonly>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="app-phone" placeholder="+1234567890">
+          </div>
+          <div class="form-group">
+            <label>Profile Photo</label>
+            <input type="file" id="app-photo" accept="image/*">
+            <small class="field-note">Upload a professional photo (JPG, PNG, max 2MB)</small>
+          </div>
+          <div class="step-buttons">
+            <button type="button" class="btn-prev" disabled>Previous</button>
+            <button type="button" class="btn-next" onclick="nextStep(1)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Professional Details -->
+        <div class="step-content" id="step2" style="display: none;">
+          <div class="form-group">
+            <label>Area of Expertise *</label>
+            <select id="app-expertise" required>
+              <option value="">Select your expertise</option>
+              <option value="web">Web Development</option>
+              <option value="data">Data Science</option>
+              <option value="ai">Artificial Intelligence</option>
+              <option value="mobile">Mobile Development</option>
+              <option value="design">UI/UX Design</option>
+              <option value="marketing">Digital Marketing</option>
+              <option value="business">Business</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Years of Experience *</label>
+            <select id="app-experience" required>
+              <option value="">Select</option>
+              <option value="1-2">1-2 years</option>
+              <option value="3-5">3-5 years</option>
+              <option value="5-10">5-10 years</option>
+              <option value="10+">10+ years</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Short Bio *</label>
+            <textarea id="app-bio" rows="4" placeholder="Tell us about your experience, teaching style, and what makes you unique..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Certifications (Optional)</label>
+            <textarea id="app-certifications" rows="3" placeholder="List your relevant certifications, degrees, or qualifications"></textarea>
+          </div>
+          <div class="step-buttons">
+            <button type="button" class="btn-prev" onclick="prevStep(2)">← Previous</button>
+            <button type="button" class="btn-next" onclick="nextStep(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Teaching Capability -->
+        <div class="step-content" id="step3" style="display: none;">
+          <div class="form-group">
+            <label>Course Title You Want to Teach *</label>
+            <input type="text" id="app-course-title" placeholder="e.g., Advanced JavaScript Mastery" required>
+          </div>
+          <div class="form-group">
+            <label>Course Description *</label>
+            <textarea id="app-course-desc" rows="4" placeholder="Describe what students will learn in your course..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Sample Content (Video or Document URL) *</label>
+            <input type="url" id="app-sample" placeholder="https://youtube.com/... or https://drive.google.com/..." required>
+          </div>
+          <div class="form-group">
+            <label>Why do you want to teach? *</label>
+            <textarea id="app-why" rows="3" placeholder="Share your motivation and passion for teaching..." required></textarea>
+          </div>
+          <div class="step-buttons">
+            <button type="button" class="btn-prev" onclick="prevStep(3)">← Previous</button>
+            <button type="button" class="btn-next" onclick="nextStep(3)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Verification & YouTube -->
+        <div class="step-content" id="step4" style="display: none;">
+          <div class="form-group">
+            <label>LinkedIn Profile *</label>
+            <input type="url" id="app-linkedin" placeholder="https://linkedin.com/in/yourprofile" required>
+          </div>
+          <div class="form-group">
+            <label>GitHub / Portfolio (Optional)</label>
+            <input type="url" id="app-github" placeholder="https://github.com/yourusername">
+          </div>
+          <div class="form-group">
+            <label>Website (Optional)</label>
+            <input type="url" id="app-website" placeholder="https://yourwebsite.com">
+          </div>
+
+          <!-- YouTube Integration -->
+          <div class="youtube-connect">
+            <h4 style="margin-bottom: 15px;"><i class="bi bi-youtube"></i> Connect YouTube Channel</h4>
+            <div id="youtubeStatus" class="youtube-status">
+              <div class="youtube-connected" style="display: none;">
+                <img id="youtubeAvatar" src="" alt="YouTube">
+                <div>
+                  <strong id="youtubeChannelName"></strong>
+                  <p id="youtubeSubscribers"></p>
+                </div>
+              </div>
+              <button type="button" class="btn-youtube" id="connectYoutubeBtn" onclick="connectYouTube()">
+                <i class="bi bi-youtube"></i> Connect YouTube Channel
+              </button>
+            </div>
+            <input type="hidden" id="youtubeData" value="">
+          </div>
+
+          <div class="step-buttons">
+            <button type="button" class="btn-prev" onclick="prevStep(4)">← Previous</button>
+            <button type="button" class="btn-submit" onclick="submitApplication()">Submit Application</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sign In Modal -->
+  <div id="signin-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="toggleModal(null)">×</button>
+      <h2>Sign In</h2>
+      <div class="password">
+        <input type="email" id="signin-email" placeholder="Email" />
+      </div>
+      <div class="password">
+        <input type="password" id="signin-password" placeholder="Password" />
+        <img src="/Images/eye-close.png" id="icon">
+      </div>
+      <button class="sign-button" onclick="signIn()">Sign In</button>
+      <p>Don't have an account? <span class="signup-here" style="cursor:pointer; color:#007bff;">Join Us</span></p>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div id="signup-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="toggleModal(null)">×</button>
+      <h2>Join Us</h2>
+      <input type="text" id="signup-name" placeholder="Name" />
+      <input type="email" id="signup-email" placeholder="Email" />
+      <input type="password" id="signup-password" placeholder="Password" />
+      <input type="file" id="signup-image" accept="image/*" />
+      <button class="sign-button" onclick="signUp()">Create Account</button>
+      <p>Already have an account? <span class="signIn-here" style="cursor:pointer; color:#007bff;">Sign In</span></p>
+    </div>
+  </div>
+
+  <footer class="edu-footer">
+    <div class="footer-top">
+      <div class="footer-col"><h4>O-Learning Path</h4><a href="#">About</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Community</h4><a href="#">Learners</a><a href="#">Partners</a></div>
+      <div class="footer-col"><h4>More</h4><a href="#">Terms</a><a href="#">Privacy</a></div>
+      <div class="footer-col footer-apps"><h4>Mobile App</h4><img src="/Images/appstore.png"><img src="/Images/googleplay.png"></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 O-Learning Path Inc.</p><div class="social-icons"><i class="bi bi-facebook"></i><i class="bi bi-linkedin"></i><i class="bi bi-twitter-x"></i></div></div>
+  </footer>
+
+  <script type="module">
+    import { userUtils } from '/js/user-utils.js';
+
+    let currentStep = 1;
+    let youtubeConnected = false;
+    let youtubeChannelData = null;
+
+    // Initialize
+    userUtils.initUserData();
+
+    // Check if user is logged in and if they are already an instructor
+    const userEmail = localStorage.getItem('loggedInUser');
+    const instructors = JSON.parse(localStorage.getItem('instructors')) || {};
+    const existingInstructor = instructors[userEmail];
+
+    if (existingInstructor && existingInstructor.status === 'approved') {
+      // Redirect to instructor dashboard
+      window.location.href = '/instructor/dashboard.html';
+    }
+
+    // Pre-fill email if logged in
+    if (userEmail) {
+      document.getElementById('app-email').value = userEmail;
+      const userData = userUtils.getUserData();
+      if (userData && userData.name) {
+        document.getElementById('app-fullname').value = userData.name;
+      }
+    }
+
+    function openApplicationModal() {
+      const userEmail = localStorage.getItem('loggedInUser');
+      if (!userEmail) {
+        alert('Please sign in to apply as an instructor');
+        toggleModal('signin');
+        return;
+      }
+      document.getElementById('applicationModal').classList.remove('hidden');
+    }
+
+    window.openApplicationModal = openApplicationModal;
+
+    function closeApplicationModal() {
+      document.getElementById('applicationModal').classList.add('hidden');
+      resetApplication();
+    }
+
+    window.closeApplicationModal = closeApplicationModal;
+
+    function resetApplication() {
+      currentStep = 1;
+      document.querySelectorAll('.step-content').forEach(step => step.style.display = 'none');
+      document.getElementById('step1').style.display = 'block';
+      document.querySelectorAll('.step-tab').forEach((tab, index) => {
+        tab.classList.remove('active', 'completed');
+        if (index === 0) tab.classList.add('active');
+      });
+    }
+
+    function nextStep(step) {
+      // Validate current step
+      if (!validateStep(step)) return;
+
+      document.getElementById(`step${step}`).style.display = 'none';
+      document.getElementById(`step${step + 1}`).style.display = 'block';
+      
+      // Update tabs
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        const tabStep = parseInt(tab.dataset.step);
+        tab.classList.remove('active');
+        if (tabStep === step) {
+          tab.classList.add('completed');
+        }
+        if (tabStep === step + 1) {
+          tab.classList.add('active');
+        }
+      });
+      
+      currentStep = step + 1;
+    }
+
+    window.nextStep = nextStep;
+
+    function prevStep(step) {
+      document.getElementById(`step${step}`).style.display = 'none';
+      document.getElementById(`step${step - 1}`).style.display = 'block';
+      
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        const tabStep = parseInt(tab.dataset.step);
+        tab.classList.remove('active', 'completed');
+        if (tabStep === step - 1) {
+          tab.classList.add('active');
+        }
+        if (tabStep < step - 1) {
+          tab.classList.add('completed');
+        }
+      });
+      
+      currentStep = step - 1;
+    }
+
+    window.prevStep = prevStep;
+
+    function validateStep(step) {
+      if (step === 1) {
+        const name = document.getElementById('app-fullname').value.trim();
+        const email = document.getElementById('app-email').value.trim();
+        if (!name || !email) {
+          alert('Please fill in your name and email');
+          return false;
+        }
+      } else if (step === 2) {
+        const expertise = document.getElementById('app-expertise').value;
+        const experience = document.getElementById('app-experience').value;
+        const bio = document.getElementById('app-bio').value.trim();
+        if (!expertise || !experience || !bio) {
+          alert('Please fill in all required fields');
+          return false;
+        }
+      } else if (step === 3) {
+        const courseTitle = document.getElementById('app-course-title').value.trim();
+        const courseDesc = document.getElementById('app-course-desc').value.trim();
+        const sample = document.getElementById('app-sample').value.trim();
+        const why = document.getElementById('app-why').value.trim();
+        if (!courseTitle || !courseDesc || !sample || !why) {
+          alert('Please fill in all required fields');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    window.connectYouTube = function() {
+      // Simulate YouTube OAuth
+      const channelName = prompt('Enter your YouTube channel name:', 'My Learning Channel');
+      if (channelName) {
+        youtubeConnected = true;
+        youtubeChannelData = {
+          channelName: channelName,
+          channelId: 'UC' + Math.random().toString(36).substring(7),
+          subscribers: Math.floor(Math.random() * 10000) + 100,
+          avatar: 'https://via.placeholder.com/50?text=YT'
+        };
+        
+        document.getElementById('youtubeData').value = JSON.stringify(youtubeChannelData);
+        document.querySelector('.youtube-connected').style.display = 'flex';
+        document.getElementById('youtubeChannelName').textContent = youtubeChannelData.channelName;
+        document.getElementById('youtubeSubscribers').textContent = `${youtubeChannelData.subscribers} subscribers`;
+        document.getElementById('connectYoutubeBtn').textContent = 'Update Channel';
+        
+        alert('YouTube channel connected successfully!');
+      }
+    };
+
+    function submitApplication() {
+      if (!validateStep(4)) {
+        // Validate step 4
+        const linkedin = document.getElementById('app-linkedin').value.trim();
+        if (!linkedin) {
+          alert('Please provide your LinkedIn profile');
+          return;
+        }
+      }
+
+      const userEmail = localStorage.getItem('loggedInUser');
+      const userData = userUtils.getUserData();
+      
+      const application = {
+        id: 'inst_' + Date.now(),
+        userId: userEmail,
+        name: document.getElementById('app-fullname').value,
+        email: userEmail,
+        phone: document.getElementById('app-phone').value,
+        expertise: document.getElementById('app-expertise').value,
+        experience: document.getElementById('app-experience').value,
+        bio: document.getElementById('app-bio').value,
+        certifications: document.getElementById('app-certifications').value,
+        courseTitle: document.getElementById('app-course-title').value,
+        courseDesc: document.getElementById('app-course-desc').value,
+        sampleUrl: document.getElementById('app-sample').value,
+        why: document.getElementById('app-why').value,
+        linkedin: document.getElementById('app-linkedin').value,
+        github: document.getElementById('app-github').value,
+        website: document.getElementById('app-website').value,
+        youtube: youtubeChannelData,
+        status: 'pending',
+        appliedDate: Date.now(),
+        courses: [],
+        totalStudents: 0,
+        totalEarnings: 0,
+        rating: 0
+      };
+
+      // Save application
+      const instructors = JSON.parse(localStorage.getItem('instructors')) || {};
+      instructors[userEmail] = application;
+      localStorage.setItem('instructors', JSON.stringify(instructors));
+
+      alert('Application submitted successfully! We\'ll review it within 3-5 business days.');
+      closeApplicationModal();
+      
+      // Redirect to waiting page or show status
+      window.location.href = '/instructor/dashboard.html';
+    }
+
+    window.submitApplication = submitApplication;
+
+    function scrollToBenefits() {
+      document.getElementById('benefits').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.scrollToBenefits = scrollToBenefits;
+
+    // Login/Logout functions
+    window.toggleModal = function(type) {
+      const signInModal = document.getElementById('signin-modal');
+      const signUpModal = document.getElementById('signup-modal');
+      if (signInModal) signInModal.classList.add('hidden');
+      if (signUpModal) signUpModal.classList.add('hidden');
+      if (type === 'signin' && signInModal) signInModal.classList.remove('hidden');
+      else if (type === 'signup' && signUpModal) signUpModal.classList.remove('hidden');
+    };
+
+    window.signIn = function() {
+      const email = document.getElementById('signin-email').value.trim();
+      const password = document.getElementById('signin-password').value.trim();
+      const stored = localStorage.getItem('user-' + email);
+      
+      if (!stored) {
+        alert('User not found!');
+        return;
+      }
+      const user = JSON.parse(stored);
+      if (user.password !== password) {
+        alert('Incorrect password!');
+        return;
+      }
+      alert(`Welcome, ${user.name}!`);
+      localStorage.setItem('loggedInUser', email);
+      location.reload();
+    };
+
+    window.signUp = function() {
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value.trim();
+      const file = document.getElementById('signup-image').files[0];
+      
+      if (!name || !email || !password || !file) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const user = { name, email, password, image: e.target.result };
+        localStorage.setItem('user-' + email, JSON.stringify(user));
+        alert('Account created!');
+        toggleModal('signin');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Update login state
+    function updateLoginState() {
+      const userEmail = localStorage.getItem('loggedInUser');
+      const signBtn = document.querySelector('.sign');
+      const joinBtn = document.querySelector('.join');
+      const userAccountDiv = document.querySelector('.user-account');
+      const userPic = document.getElementById('user-pic');
+      const userDropPic = document.getElementById('user-drop-pic');
+      const dropdownUsername = document.getElementById('dropdown-username');
+      const dropdownEmail = document.getElementById('dropdown-email');
+
+      if (userEmail) {
+        if (signBtn) signBtn.style.display = 'none';
+        if (joinBtn) joinBtn.style.display = 'none';
+        if (userAccountDiv) userAccountDiv.style.display = 'flex';
+        const userData = userUtils.getUserData();
+        if (userData) {
+          userUtils.updateProfilePictures(userData.image);
+          if (dropdownUsername) dropdownUsername.textContent = userData.name || 'User';
+          if (dropdownEmail) dropdownEmail.textContent = userEmail;
+        }
+      } else {
+        if (signBtn) signBtn.style.display = 'inline-block';
+        if (joinBtn) joinBtn.style.display = 'inline-block';
+        if (userAccountDiv) userAccountDiv.style.display = 'none';
+      }
+    }
+
+    updateLoginState();
+
+    // Dark mode toggle
+    const toggleThemeDropdown = document.getElementById('toggle-theme-dropdown');
+    if (toggleThemeDropdown) {
+      toggleThemeDropdown.onclick = () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      };
+    }
+    if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+
+    // User dropdown
+    const userAccountDiv = document.querySelector('.user-account');
+    const userDropdown = document.querySelector('.user-dropdown');
+    if (userAccountDiv && userDropdown) {
+      userAccountDiv.onclick = e => { e.stopPropagation(); userDropdown.classList.toggle('hidden'); };
+      document.onclick = () => userDropdown.classList.add('hidden');
+    }
+
+    document.getElementById('logout')?.addEventListener('click', () => {
+      localStorage.removeItem('loggedInUser');
+      location.reload();
+    });
+
+    document.querySelectorAll('.signIn-here, .signup-here').forEach(el => {
+      el.onclick = () => toggleModal(el.classList.contains('signIn-here') ? 'signin' : 'signup');
+    });
+  </script>
+</body>
+</html>
